@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useMemo } from 'react'
-import { Table, Input, Card, Button, message } from 'antd'
+import { Table, Input, Card, Button, message, theme } from 'antd'
 import { SearchOutlined, FolderOpenOutlined } from '@ant-design/icons'
 import type { ColumnsType } from 'antd/es/table'
+import { useTranslation } from "@pimcore/studio-ui-bundle/app"
 import { useElementHelper, useElementContext } from "@pimcore/studio-ui-bundle/modules/element"
 
 const GRID_TYPE_CUSTOM_REPORT = "Custom Report"
@@ -22,9 +23,6 @@ interface GridConfig {
     width?: number
     gridDataType?: string
     apiDataUrl?: string
-    customReportName?: string
-    customReportFilterByObjectId?: boolean
-    customReportFilterIndexName?: string
     columns: GridColumn[]
 }
 
@@ -36,6 +34,8 @@ export interface GridLayoutComponentProps extends Partial<GridConfig> {
 
 export const GridLayoutComponent: React.FC<GridLayoutComponentProps> = (props) => {
     const { name } = props
+    const { t } = useTranslation()
+    const { token } = theme.useToken()
     const { openElement } = useElementHelper()
     const { id: contextObjectId } = useElementContext()
     const [data, setData] = useState<any[]>([])
@@ -50,9 +50,6 @@ export const GridLayoutComponent: React.FC<GridLayoutComponentProps> = (props) =
         width: props.width,
         gridDataType: props.gridDataType,
         apiDataUrl: props.apiDataUrl,
-        customReportName: props.customReportName,
-        customReportFilterByObjectId: props.customReportFilterByObjectId,
-        customReportFilterIndexName: props.customReportFilterIndexName,
         columns: props.columns || [],
     }
 
@@ -107,7 +104,7 @@ export const GridLayoutComponent: React.FC<GridLayoutComponentProps> = (props) =
                                         type: 'data-object' as any
                                     })
                                 } }
-                            title="Open Object"
+                            title={ t('object-layout-grid.open-object') }
                             type="link"
                           />
                         )
@@ -117,7 +114,7 @@ export const GridLayoutComponent: React.FC<GridLayoutComponentProps> = (props) =
 
             return baseColumn
         })
-    }, [gridConfig.columns, openElement])
+    }, [gridConfig.columns, openElement, t])
 
     const filteredData = useMemo(() => {
         if (!searchText) return data
@@ -128,6 +125,9 @@ export const GridLayoutComponent: React.FC<GridLayoutComponentProps> = (props) =
             )
         )
     }, [data, searchText])
+
+    // Rows have no guaranteed unique ID, so their position in the unfiltered data identifies them.
+    const rowKeys = useMemo(() => new Map<any, number>(data.map((record, index) => [record, index])), [data])
 
     // Load data
     useEffect(() => {
@@ -147,31 +147,13 @@ export const GridLayoutComponent: React.FC<GridLayoutComponentProps> = (props) =
             gridLayoutFieldName: name || ''
         })
 
-        // Add custom report specific parameters if needed
-        if (gridConfig.gridDataType === GRID_TYPE_CUSTOM_REPORT) {
-            if (gridConfig.customReportName) {
-                params.append('customReportName', String(gridConfig.customReportName))
-            }
-            if (gridConfig.customReportFilterByObjectId !== undefined) {
-                params.append('customReportFilterByObjectId', String(gridConfig.customReportFilterByObjectId))
-            }
-            if (gridConfig.customReportFilterIndexName) {
-                params.append('customReportFilterIndexName', String(gridConfig.customReportFilterIndexName))
-            }
-        }
-
         const loadData = async (): Promise<void> => {
             setLoading(true)
             try {
                 const url = new URL(dataUrl, window.location.origin)
                 params.forEach((value, key) => url.searchParams.set(key, value))
 
-                const response = await fetch(url, {
-                    method: 'GET',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    }
-                })
+                const response = await fetch(url)
                 if (!response.ok) {
                     throw new Error(`HTTP error! status: ${response.status}`)
                 }
@@ -180,17 +162,19 @@ export const GridLayoutComponent: React.FC<GridLayoutComponentProps> = (props) =
                 setData(result.data || [])
             } catch (error: any) {
                 console.error('Error loading grid data:', error)
-                message.error(`Failed to load grid data: ${error.message}`)
+                message.error(t('object-layout-grid.load-failed', { error: error.message }))
             } finally {
                 setLoading(false)
             }
         }
 
         void loadData()
-    }, [gridConfig.gridDataType, gridConfig.apiDataUrl, gridConfig.customReportName, gridConfig.customReportFilterByObjectId, gridConfig.customReportFilterIndexName, contextObjectId, name])
+    }, [gridConfig.gridDataType, gridConfig.apiDataUrl, contextObjectId, name])
 
     const cardStyle: React.CSSProperties = {
         margin: '10px 0',
+        display: 'flex',
+        flexDirection: 'column',
         ...(gridConfig.height && { height: gridConfig.height }),
         ...(gridConfig.width && { width: gridConfig.width }),
     }
@@ -200,14 +184,15 @@ export const GridLayoutComponent: React.FC<GridLayoutComponentProps> = (props) =
         extra={
           <Input
             onChange={ e => setSearchText(e.target.value) }
-            placeholder="Search..."
+            placeholder={ t('object-layout-grid.search') }
             prefix={ <SearchOutlined /> }
             style={ { width: 200 } }
             value={ searchText }
           />
             }
         style={ cardStyle }
-        title={ gridConfig.title || 'Grid Layout' }
+        styles={ { body: { flex: 1, minHeight: 0, overflow: 'auto', paddingBlock: 0 } } }
+        title={ gridConfig.title || t('object-layout-grid.default-title') }
       >
         <Table
           columns={ columns }
@@ -217,12 +202,13 @@ export const GridLayoutComponent: React.FC<GridLayoutComponentProps> = (props) =
                     defaultPageSize: 100,
                     showSizeChanger: true,
                     showQuickJumper: true,
-                    showTotal: (total, range) => `${range[0]}-${range[1]} of ${total} items`,
-                    pageSizeOptions: ['50', '100', '200', '500', '1000']
+                    showTotal: (total, range) => t('object-layout-grid.showing-range', { from: range[0], to: range[1], total }),
+                    pageSizeOptions: ['50', '100', '200', '500', '1000'],
+                    style: { position: 'sticky', bottom: 0, zIndex: 2, margin: 0, padding: '8px 0', background: token.colorBgContainer }
                 } }
-          rowKey={ (record, index) => record.data || index || 0 }
-          scroll={ { y: 400 } }
+          rowKey={ (record) => rowKeys.get(record) ?? 0 }
           size="small"
+          sticky
         />
       </Card>
     )

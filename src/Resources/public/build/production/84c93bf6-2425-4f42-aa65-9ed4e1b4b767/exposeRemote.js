@@ -7,7 +7,7 @@
         window.alternativePluginExportPaths = {}
       }
 
-      window.pluginRemotes.torq_object_layout_grid_bundle = "/bundles/objectlayoutgrid/build/production/14717451-b1ca-4fce-9288-11e22903f6b5/static/js/remoteEntry.js"
+      window.pluginRemotes.torq_object_layout_grid_bundle = "/bundles/objectlayoutgrid/build/production/84c93bf6-2425-4f42-aa65-9ed4e1b4b767/static/js/remoteEntry.js"
 
       
     
