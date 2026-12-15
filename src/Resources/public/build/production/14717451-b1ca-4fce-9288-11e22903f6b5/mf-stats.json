@@ -21,7 +21,7 @@
     },
     "globalName": "torq_object_layout_grid_bundle",
     "pluginVersion": "2.9.7",
-    "publicPath": "/bundles/objectlayoutgrid/build/production/"
+    "publicPath": "/bundles/objectlayoutgrid/build/production/14717451-b1ca-4fce-9288-11e22903f6b5/"
   },
   "shared": [
     {
@@ -176,7 +176,7 @@
       "assets": {
         "js": {
           "sync": [
-            "static/js/async/__federation_expose_default_export.19e741df.js"
+            "static/js/async/__federation_expose_default_export.a7cb4a2b.js"
           ],
           "async": [
             "static/js/async/465.ecf0d8db.js"

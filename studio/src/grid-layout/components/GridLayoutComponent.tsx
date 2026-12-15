@@ -94,22 +94,24 @@ export const GridLayoutComponent: React.FC<GridLayoutComponentProps> = (props) =
                     ...baseColumn,
                     width: 100,
                     sorter: false,
-                    render: (value: any, record: any) => (
-                        <Button
-                            type="link"
-                            icon={<FolderOpenOutlined />}
-                            title="Open Object"
-                            onClick={async () => {
-                                const objectIdToOpen = value || record[field.dataIndex] || record.id
-                                if (objectIdToOpen) {
+                    render: (_value: any, record: any) => {
+                        const objectId = Number(record[field.dataIndex])
+                        if (!objectId) return null
+
+                        return (
+                            <Button
+                                type="link"
+                                icon={<FolderOpenOutlined />}
+                                title="Open Object"
+                                onClick={async () => {
                                     await openElement({
-                                        id: Number(objectIdToOpen),
+                                        id: objectId,
                                         type: 'data-object' as any
                                     })
-                                }
-                            }}
-                        />
-                    )
+                                }}
+                            />
+                        )
+                    }
                 }
             }
 
@@ -131,8 +133,6 @@ export const GridLayoutComponent: React.FC<GridLayoutComponentProps> = (props) =
     useEffect(() => {
         if (!gridConfig.gridDataType) return
 
-        setLoading(true)
-
         let dataUrl = ''
         if (gridConfig.gridDataType === GRID_TYPE_CUSTOM_REPORT) {
             dataUrl = '/admin/bundle/objectlayoutgrid/get-report-data'
@@ -140,10 +140,7 @@ export const GridLayoutComponent: React.FC<GridLayoutComponentProps> = (props) =
             dataUrl = gridConfig.apiDataUrl || ''
         }
 
-        if (!dataUrl) {
-            setLoading(false)
-            return
-        }
+        if (!dataUrl) return
 
         const params = new URLSearchParams({
             objectId: String(contextObjectId || ''),
@@ -163,29 +160,33 @@ export const GridLayoutComponent: React.FC<GridLayoutComponentProps> = (props) =
             }
         }
 
-        const fullUrl = `${dataUrl}?${params.toString()}`
+        const loadData = async (): Promise<void> => {
+            setLoading(true)
+            try {
+                const url = new URL(dataUrl, window.location.origin)
+                params.forEach((value, key) => url.searchParams.set(key, value))
 
-        fetch(fullUrl, {
-            method: 'GET',
-            headers: {
-                'Content-Type': 'application/json',
-            }
-        })
-            .then(response => {
+                const response = await fetch(url, {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    }
+                })
                 if (!response.ok) {
                     throw new Error(`HTTP error! status: ${response.status}`)
                 }
-                return response.json()
-            })
-            .then(result => {
+
+                const result = await response.json()
                 setData(result.data || [])
-                setLoading(false)
-            })
-            .catch(error => {
+            } catch (error: any) {
                 console.error('Error loading grid data:', error)
                 message.error(`Failed to load grid data: ${error.message}`)
+            } finally {
                 setLoading(false)
-            })
+            }
+        }
+
+        void loadData()
     }, [gridConfig.gridDataType, gridConfig.apiDataUrl, gridConfig.customReportName, gridConfig.customReportFilterByObjectId, gridConfig.customReportFilterIndexName, contextObjectId, name])
 
     const cardStyle: React.CSSProperties = {

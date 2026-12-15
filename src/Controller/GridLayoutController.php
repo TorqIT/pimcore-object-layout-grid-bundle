@@ -20,6 +20,10 @@ class GridLayoutController extends AdminAbstractController
         $data = [];
 
         $object = DataObject::getById($request->query->getInt('objectId'));
+        if ($object && !$object->isAllowed('view')) {
+            throw $this->createAccessDeniedHttpException();
+        }
+
         if ($object && $objectClassDefinition = ClassDefinition::getById($object->getClassId())) {
             $gridLayoutFieldName = $request->query->getString('gridLayoutFieldName');
             if ($gridLayoutFieldName) {

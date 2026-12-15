@@ -17,14 +17,14 @@ final class WebpackEntryPointProvider implements WebpackEntryPointProviderInterf
 
     public function getEntryPointsJsonLocations(): array
     {
-        $productionEntrypoint = self::BUILD_PATH . '/production/entrypoints.json';
-        $developmentEntrypoint = self::BUILD_PATH . '/development/entrypoints.json';
+        $entrypoints = glob(self::BUILD_PATH . '/production/*/entrypoints.json') ?: [];
 
+        $developmentEntrypoint = self::BUILD_PATH . '/development/entrypoints.json';
         if (file_exists($developmentEntrypoint)) {
-            return [$productionEntrypoint, $developmentEntrypoint];
+            $entrypoints[] = $developmentEntrypoint;
         }
 
-        return [$productionEntrypoint];
+        return $entrypoints;
     }
 
     public function getEntryPoints(): array

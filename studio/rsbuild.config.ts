@@ -5,17 +5,24 @@ import { pluginGenerateEntrypoints } from "@pimcore/studio-ui-bundle/rsbuild/plu
 import { createDynamicRemote } from "@pimcore/studio-ui-bundle/rsbuild/utils";
 import path from "path";
 import fs from "fs";
+import crypto from "crypto";
 import packages from "./package.json";
 
-const buildName = process.env.NODE_ENV === "development" ? "development" : "production";
-const buildPath = path.resolve(__dirname, "..", "src", "Resources", "public", "build", buildName);
+const inDevelopment = process.env.NODE_ENV === "development";
+const buildRoot = path.resolve(__dirname, "..", "src", "Resources", "public", "build");
+const productionRoot = path.resolve(buildRoot, "production");
 
-if (!fs.existsSync(buildPath)) {
-    fs.mkdirSync(buildPath, { recursive: true });
+// remoteEntry.js keeps its name between builds, so each production build needs its own URL to get past browser caches.
+const buildName = inDevelopment ? "development" : `production/${crypto.randomUUID()}`;
+const buildPath = path.resolve(buildRoot, buildName);
+
+if (!inDevelopment) {
+    fs.rmSync(productionRoot, { recursive: true, force: true });
 }
+fs.mkdirSync(buildPath, { recursive: true });
 
 export default defineConfig({
-    mode: buildName,
+    mode: inDevelopment ? "development" : "production",
     server: {
         port: 3035,
     },
