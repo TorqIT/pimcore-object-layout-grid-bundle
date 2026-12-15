@@ -99,17 +99,17 @@ export const GridLayoutComponent: React.FC<GridLayoutComponentProps> = (props) =
                         if (!objectId) return null
 
                         return (
-                            <Button
-                                type="link"
-                                icon={<FolderOpenOutlined />}
-                                title="Open Object"
-                                onClick={async () => {
+                          <Button
+                            icon={ <FolderOpenOutlined /> }
+                            onClick={ async () => {
                                     await openElement({
                                         id: objectId,
                                         type: 'data-object' as any
                                     })
-                                }}
-                            />
+                                } }
+                            title="Open Object"
+                            type="link"
+                          />
                         )
                     }
                 }
@@ -196,34 +196,34 @@ export const GridLayoutComponent: React.FC<GridLayoutComponentProps> = (props) =
     }
 
     return (
-        <Card
-            title={gridConfig.title || 'Grid Layout'}
-            style={cardStyle}
-            extra={
-                <Input
-                    placeholder="Search..."
-                    prefix={<SearchOutlined />}
-                    value={searchText}
-                    onChange={e => setSearchText(e.target.value)}
-                    style={{ width: 200 }}
-                />
+      <Card
+        extra={
+          <Input
+            onChange={ e => setSearchText(e.target.value) }
+            placeholder="Search..."
+            prefix={ <SearchOutlined /> }
+            style={ { width: 200 } }
+            value={ searchText }
+          />
             }
-        >
-            <Table
-                columns={columns}
-                dataSource={filteredData}
-                loading={loading}
-                pagination={{
+        style={ cardStyle }
+        title={ gridConfig.title || 'Grid Layout' }
+      >
+        <Table
+          columns={ columns }
+          dataSource={ filteredData }
+          loading={ loading }
+          pagination={ {
                     defaultPageSize: 100,
                     showSizeChanger: true,
                     showQuickJumper: true,
                     showTotal: (total, range) => `${range[0]}-${range[1]} of ${total} items`,
                     pageSizeOptions: ['50', '100', '200', '500', '1000']
-                }}
-                size="small"
-                rowKey={(record, index) => record.data || index || 0}
-                scroll={{ y: 400 }}
-            />
-        </Card>
+                } }
+          rowKey={ (record, index) => record.data || index || 0 }
+          scroll={ { y: 400 } }
+          size="small"
+        />
+      </Card>
     )
 }

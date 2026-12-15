@@ -12,7 +12,7 @@ class DynamicTypeObjectLayoutGrid extends DynamicTypeObjectLayoutAbstract {
     readonly id = "grid";
 
     getObjectLayoutComponent(props: AbstractObjectLayoutDefinition): React.ReactElement<AbstractObjectLayoutDefinition> {
-        return <GridLayoutComponent {...props} />;
+        return <GridLayoutComponent { ...props } />;
     }
 }
 
