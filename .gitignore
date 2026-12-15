@@ -1,0 +1,4 @@
+/composer.lock
+/vendor
+/studio/node_modules
+/src/Resources/public/build/development

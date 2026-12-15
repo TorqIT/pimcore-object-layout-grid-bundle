@@ -5,26 +5,35 @@ declare(strict_types=1);
 namespace TorqIT\ObjectLayoutGridBundle\Webpack;
 
 use Pimcore\Bundle\StudioUiBundle\Webpack\WebpackEntryPointProviderInterface;
+use Symfony\Component\DependencyInjection\Attribute\AutoconfigureTag;
 
 /**
  * @internal
  */
-if (interface_exists(WebpackEntryPointProviderInterface::class)) {
-    final class WebpackEntryPointProvider implements WebpackEntryPointProviderInterface
+#[AutoconfigureTag(name: 'pimcore_studio_ui.webpack_entry_point_provider')]
+final class WebpackEntryPointProvider implements WebpackEntryPointProviderInterface
+{
+    private const BUILD_PATH = __DIR__ . '/../Resources/public/build';
+
+    public function getEntryPointsJsonLocations(): array
     {
-        public function getEntryPointsJsonLocations(): array
-        {
-            return glob(__DIR__ . '/../Resources/public/studio/build/*/entrypoints.json');
+        $productionEntrypoint = self::BUILD_PATH . '/production/entrypoints.json';
+        $developmentEntrypoint = self::BUILD_PATH . '/development/entrypoints.json';
+
+        if (file_exists($developmentEntrypoint)) {
+            return [$productionEntrypoint, $developmentEntrypoint];
         }
 
-        public function getEntryPoints(): array
-        {
-            return ['exposeRemote'];
-        }
+        return [$productionEntrypoint];
+    }
 
-        public function getOptionalEntryPoints(): array
-        {
-            return [];
-        }
+    public function getEntryPoints(): array
+    {
+        return ['exposeRemote'];
+    }
+
+    public function getOptionalEntryPoints(): array
+    {
+        return [];
     }
 }
