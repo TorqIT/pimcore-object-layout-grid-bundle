@@ -1,0 +1,50 @@
+{
+  "allFiles": [
+    "/bundles/objectlayoutgrid/build/production/84c93bf6-2425-4f42-aa65-9ed4e1b4b767/static/js/main.918e00d2.js",
+    "/bundles/objectlayoutgrid/build/production/84c93bf6-2425-4f42-aa65-9ed4e1b4b767/static/js/remoteEntry.js",
+    "/bundles/objectlayoutgrid/build/production/84c93bf6-2425-4f42-aa65-9ed4e1b4b767/static/js/async/968.3456ad8b.js",
+    "/bundles/objectlayoutgrid/build/production/84c93bf6-2425-4f42-aa65-9ed4e1b4b767/static/js/async/__federation_expose_default_export.cd634edc.js",
+    "/bundles/objectlayoutgrid/build/production/84c93bf6-2425-4f42-aa65-9ed4e1b4b767/static/js/async/465.ecf0d8db.js",
+    "/bundles/objectlayoutgrid/build/production/84c93bf6-2425-4f42-aa65-9ed4e1b4b767/static/js/async/44.f1459377.js",
+    "/bundles/objectlayoutgrid/build/production/84c93bf6-2425-4f42-aa65-9ed4e1b4b767/static/js/814.ea8936b6.js",
+    "/bundles/objectlayoutgrid/build/production/84c93bf6-2425-4f42-aa65-9ed4e1b4b767/mf-stats.json",
+    "/bundles/objectlayoutgrid/build/production/84c93bf6-2425-4f42-aa65-9ed4e1b4b767/mf-manifest.json",
+    "/bundles/objectlayoutgrid/build/production/84c93bf6-2425-4f42-aa65-9ed4e1b4b767/main.html"
+  ],
+  "entries": {
+    "main": {
+      "html": [
+        "/bundles/objectlayoutgrid/build/production/84c93bf6-2425-4f42-aa65-9ed4e1b4b767/main.html"
+      ],
+      "initial": {
+        "js": [
+          "/bundles/objectlayoutgrid/build/production/84c93bf6-2425-4f42-aa65-9ed4e1b4b767/static/js/814.ea8936b6.js",
+          "/bundles/objectlayoutgrid/build/production/84c93bf6-2425-4f42-aa65-9ed4e1b4b767/static/js/main.918e00d2.js"
+        ]
+      },
+      "async": {
+        "js": [
+          "/bundles/objectlayoutgrid/build/production/84c93bf6-2425-4f42-aa65-9ed4e1b4b767/static/js/async/44.f1459377.js",
+          "/bundles/objectlayoutgrid/build/production/84c93bf6-2425-4f42-aa65-9ed4e1b4b767/static/js/async/465.ecf0d8db.js",
+          "/bundles/objectlayoutgrid/build/production/84c93bf6-2425-4f42-aa65-9ed4e1b4b767/static/js/async/968.3456ad8b.js"
+        ]
+      }
+    },
+    "torq_object_layout_grid_bundle": {
+      "initial": {
+        "js": [
+          "/bundles/objectlayoutgrid/build/production/84c93bf6-2425-4f42-aa65-9ed4e1b4b767/static/js/remoteEntry.js"
+        ]
+      },
+      "async": {
+        "js": [
+          "/bundles/objectlayoutgrid/build/production/84c93bf6-2425-4f42-aa65-9ed4e1b4b767/static/js/async/44.f1459377.js",
+          "/bundles/objectlayoutgrid/build/production/84c93bf6-2425-4f42-aa65-9ed4e1b4b767/static/js/async/465.ecf0d8db.js",
+          "/bundles/objectlayoutgrid/build/production/84c93bf6-2425-4f42-aa65-9ed4e1b4b767/static/js/async/__federation_expose_default_export.cd634edc.js",
+          "/bundles/objectlayoutgrid/build/production/84c93bf6-2425-4f42-aa65-9ed4e1b4b767/static/js/async/968.3456ad8b.js"
+        ]
+      }
+    }
+  },
+  "integrity": {}
+}

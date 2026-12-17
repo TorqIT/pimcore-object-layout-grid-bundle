@@ -1,0 +1,5 @@
+object-layout-grid.default-title: Grid Layout
+object-layout-grid.load-failed: 'Failed to load grid data: {{error}}'
+object-layout-grid.open-object: Open Object
+object-layout-grid.search: Search...
+object-layout-grid.showing-range: '{{from}}-{{to}} of {{total}} items'
