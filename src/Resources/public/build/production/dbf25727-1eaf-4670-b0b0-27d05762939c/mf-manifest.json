@@ -21,23 +21,20 @@
     },
     "globalName": "torq_object_layout_grid_bundle",
     "pluginVersion": "2.9.7",
-    "publicPath": "/bundles/objectlayoutgrid/build/production/84c93bf6-2425-4f42-aa65-9ed4e1b4b767/"
+    "publicPath": "/bundles/objectlayoutgrid/build/production/dbf25727-1eaf-4670-b0b0-27d05762939c/"
   },
   "shared": [
     {
-      "singleton": true,
-      "requiredVersion": "^5.6.1",
-      "shareScope": "default",
-      "import": "@ant-design/icons",
+      "id": "torq_object_layout_grid_bundle:@ant-design/icons",
       "name": "@ant-design/icons",
       "version": "5.6.1",
-      "eager": false,
-      "id": "torq_object_layout_grid_bundle:@ant-design/icons",
+      "singleton": true,
+      "requiredVersion": "^5.6.1",
       "assets": {
         "js": {
           "async": [],
           "sync": [
-            "static/js/async/968.3456ad8b.js"
+            "static/js/async/968.01557d45.js"
           ]
         },
         "css": {
@@ -45,25 +42,20 @@
           "sync": []
         }
       },
-      "usedIn": [
-        "."
-      ],
-      "usedExports": [],
-      "fallback": ""
+      "fallback": "",
+      "shareScope": "default"
     },
     {
-      "singleton": true,
-      "requiredVersion": false,
-      "shareScope": "default",
+      "id": "torq_object_layout_grid_bundle:antd",
       "name": "antd",
       "version": "5.22.7",
-      "eager": false,
-      "id": "torq_object_layout_grid_bundle:antd",
+      "singleton": true,
+      "requiredVersion": false,
       "assets": {
         "js": {
           "async": [],
           "sync": [
-            "static/js/async/44.f1459377.js"
+            "static/js/async/44.e827aece.js"
           ]
         },
         "css": {
@@ -71,51 +63,21 @@
           "sync": []
         }
       },
-      "usedIn": [
-        "."
-      ],
-      "usedExports": [],
-      "fallback": ""
+      "fallback": "",
+      "shareScope": "default"
     },
     {
-      "singleton": true,
-      "requiredVersion": false,
-      "shareScope": "default",
-      "eager": true,
+      "id": "torq_object_layout_grid_bundle:react-dom",
       "name": "react-dom",
       "version": "18.3.1",
-      "id": "torq_object_layout_grid_bundle:react-dom",
-      "assets": {
-        "js": {
-          "async": [],
-          "sync": [
-            "static/js/remoteEntry.js",
-            "static/js/814.ea8936b6.js"
-          ]
-        },
-        "css": {
-          "async": [],
-          "sync": []
-        }
-      },
-      "usedIn": [],
-      "usedExports": [],
-      "fallback": ""
-    },
-    {
       "singleton": true,
       "requiredVersion": false,
-      "shareScope": "default",
-      "eager": true,
-      "name": "react",
-      "version": "18.3.1",
-      "id": "torq_object_layout_grid_bundle:react",
       "assets": {
         "js": {
           "async": [],
           "sync": [
             "static/js/remoteEntry.js",
-            "static/js/814.ea8936b6.js"
+            "static/js/814.1070ff1a.js"
           ]
         },
         "css": {
@@ -123,70 +85,71 @@
           "sync": []
         }
       },
-      "usedIn": [
-        "."
-      ],
-      "usedExports": [],
-      "fallback": ""
+      "fallback": "",
+      "shareScope": "default"
+    },
+    {
+      "id": "torq_object_layout_grid_bundle:react",
+      "name": "react",
+      "version": "18.3.1",
+      "singleton": true,
+      "requiredVersion": false,
+      "assets": {
+        "js": {
+          "async": [],
+          "sync": [
+            "static/js/remoteEntry.js",
+            "static/js/814.1070ff1a.js"
+          ]
+        },
+        "css": {
+          "async": [],
+          "sync": []
+        }
+      },
+      "fallback": "",
+      "shareScope": "default"
     }
   ],
   "remotes": [
     {
-      "alias": "@pimcore/studio-ui-bundle",
-      "consumingFederationContainerName": "torq_object_layout_grid_bundle",
       "federationContainerName": "promise new Promise((resolve) => {\n    const emptyContainer = {\n      get: () => Promise.resolve(() => ({})),\n      init: () => {}\n    }\n\n    const remoteUrl = window.StudioUIBundleRemoteUrl\n\n    if (!remoteUrl) {\n      throw new Error('Required remote \"pimcore_studio_ui_bundle\" is not available');\n      return\n    }\n\n    // Check if the container is already available\n    if (window['pimcore_studio_ui_bundle']) {\n      resolve({\n        get: (request) => window['pimcore_studio_ui_bundle'].get(request),\n        init: (...arg) => {\n          try {\n            return window['pimcore_studio_ui_bundle'].init(...arg)\n          } catch(e) {\n            console.log('remote container already initialized')\n          }\n        }\n      })\n      return\n    }\n\n    const script = document.createElement('script')\n    script.src = remoteUrl\n    script.onload = () => {\n      const proxy = {\n        get: (request) => window['pimcore_studio_ui_bundle'].get(request),\n        init: (...arg) => {\n          try {\n            return window['pimcore_studio_ui_bundle'].init(...arg)\n          } catch(e) {\n            console.log('remote container already initialized')\n          }\n        }\n      }\n      resolve(proxy)\n    }\n    script.onerror = () => {\n      throw new Error('Failed to load required remote \"pimcore_studio_ui_bundle\" from ' + remoteUrl);\n    }\n    document.head.appendChild(script);\n  })\n  ",
       "moduleName": ".",
-      "usedIn": [
-        "src/main.ts + 2 modules"
-      ],
-      "version": "*"
+      "alias": "@pimcore/studio-ui-bundle",
+      "entry": "*"
     },
     {
-      "alias": "@pimcore/studio-ui-bundle",
-      "consumingFederationContainerName": "torq_object_layout_grid_bundle",
       "federationContainerName": "promise new Promise((resolve) => {\n    const emptyContainer = {\n      get: () => Promise.resolve(() => ({})),\n      init: () => {}\n    }\n\n    const remoteUrl = window.StudioUIBundleRemoteUrl\n\n    if (!remoteUrl) {\n      throw new Error('Required remote \"pimcore_studio_ui_bundle\" is not available');\n      return\n    }\n\n    // Check if the container is already available\n    if (window['pimcore_studio_ui_bundle']) {\n      resolve({\n        get: (request) => window['pimcore_studio_ui_bundle'].get(request),\n        init: (...arg) => {\n          try {\n            return window['pimcore_studio_ui_bundle'].init(...arg)\n          } catch(e) {\n            console.log('remote container already initialized')\n          }\n        }\n      })\n      return\n    }\n\n    const script = document.createElement('script')\n    script.src = remoteUrl\n    script.onload = () => {\n      const proxy = {\n        get: (request) => window['pimcore_studio_ui_bundle'].get(request),\n        init: (...arg) => {\n          try {\n            return window['pimcore_studio_ui_bundle'].init(...arg)\n          } catch(e) {\n            console.log('remote container already initialized')\n          }\n        }\n      }\n      resolve(proxy)\n    }\n    script.onerror = () => {\n      throw new Error('Failed to load required remote \"pimcore_studio_ui_bundle\" from ' + remoteUrl);\n    }\n    document.head.appendChild(script);\n  })\n  ",
       "moduleName": "app",
-      "usedIn": [
-        "src/main.ts + 2 modules"
-      ],
-      "version": "*"
+      "alias": "@pimcore/studio-ui-bundle",
+      "entry": "*"
     },
     {
-      "alias": "@pimcore/studio-ui-bundle",
-      "consumingFederationContainerName": "torq_object_layout_grid_bundle",
       "federationContainerName": "promise new Promise((resolve) => {\n    const emptyContainer = {\n      get: () => Promise.resolve(() => ({})),\n      init: () => {}\n    }\n\n    const remoteUrl = window.StudioUIBundleRemoteUrl\n\n    if (!remoteUrl) {\n      throw new Error('Required remote \"pimcore_studio_ui_bundle\" is not available');\n      return\n    }\n\n    // Check if the container is already available\n    if (window['pimcore_studio_ui_bundle']) {\n      resolve({\n        get: (request) => window['pimcore_studio_ui_bundle'].get(request),\n        init: (...arg) => {\n          try {\n            return window['pimcore_studio_ui_bundle'].init(...arg)\n          } catch(e) {\n            console.log('remote container already initialized')\n          }\n        }\n      })\n      return\n    }\n\n    const script = document.createElement('script')\n    script.src = remoteUrl\n    script.onload = () => {\n      const proxy = {\n        get: (request) => window['pimcore_studio_ui_bundle'].get(request),\n        init: (...arg) => {\n          try {\n            return window['pimcore_studio_ui_bundle'].init(...arg)\n          } catch(e) {\n            console.log('remote container already initialized')\n          }\n        }\n      }\n      resolve(proxy)\n    }\n    script.onerror = () => {\n      throw new Error('Failed to load required remote \"pimcore_studio_ui_bundle\" from ' + remoteUrl);\n    }\n    document.head.appendChild(script);\n  })\n  ",
       "moduleName": "modules/element",
-      "usedIn": [
-        "src/main.ts + 2 modules"
-      ],
-      "version": "*"
+      "alias": "@pimcore/studio-ui-bundle",
+      "entry": "*"
     }
   ],
   "exposes": [
     {
-      "path": ".",
       "id": "torq_object_layout_grid_bundle:.",
       "name": ".",
-      "requires": [
-        "react",
-        "antd",
-        "@ant-design/icons"
-      ],
-      "file": "src/main.ts",
       "assets": {
         "js": {
           "sync": [
-            "static/js/async/__federation_expose_default_export.cd634edc.js"
+            "static/js/async/__federation_expose_default_export.5f312117.js"
           ],
           "async": [
-            "static/js/async/465.ecf0d8db.js"
+            "static/js/async/465.c24c896e.js"
           ]
         },
         "css": {
           "sync": [],
           "async": []
         }
-      }
+      },
+      "path": "."
     }
   ]
 }
