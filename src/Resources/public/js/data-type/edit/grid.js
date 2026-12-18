@@ -92,7 +92,8 @@ pimcore.object.layout.grid = Class.create(pimcore.object.abstract, {
                         return {
                             ...defaultColumnData,
                             dataIndex: field.dataIndex,
-                            flex: 1
+                            flex: 1,
+                            renderer: Ext.util.Format.htmlEncode
                         };
                     }),
                     tbar: [
